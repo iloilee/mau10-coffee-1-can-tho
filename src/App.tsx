@@ -173,6 +173,20 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#F5F2EB] text-[#181613] flex flex-col">
+        <div
+          role="note"
+          aria-label="Thông báo website mẫu"
+          className="bg-[#131412] text-[#D6D0C5] border-b border-[#2B2D28] px-4 py-2 text-center text-xs leading-snug"
+        >
+          <span className="font-medium text-[#DBA76B]">Thiết kế website mẫu</span>
+          <span aria-hidden="true" className="mx-2 text-[#6B665D]">
+            ·
+          </span>
+          <span>
+            Đây là giao diện minh họa ý tưởng, không phải trang web chính thức của 1% Coffee.
+          </span>
+        </div>
+
         <Header cartCount={cartCount} onOpenCart={handleOpenCart} />
 
         <main className="flex-1">

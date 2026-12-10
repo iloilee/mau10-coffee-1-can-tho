@@ -65,8 +65,16 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#8D887E]">
-          <p>© {new Date().getFullYear()} 1% Coffee Cần Thơ. Số 8 Lý Thái Tổ, Hưng Phú, Cái Răng.</p>
+        <div className="py-5 border-b border-[#2B2D28] text-xs text-[#C8C3B9] leading-relaxed">
+          <p>
+            <span className="font-semibold text-[#DBA76B]">Lưu ý:</span> Đây là thiết kế website
+            mẫu, không phải trang web chính thức của 1% Coffee. Hình ảnh, thực đơn và mức giá hiển
+            thị chỉ mang tính minh họa cho bản thiết kế.
+          </p>
+        </div>
+
+        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#8D887E]">
+          <p>© {new Date().getFullYear()} Thiết kế mẫu cho 1% Coffee Cần Thơ · Số 8 Lý Thái Tổ, Hưng Phú, Cái Răng.</p>
           <p className="font-mono tabular-nums">Plus Code: {CAFE_INFO.plusCode}</p>
         </div>
       </div>
