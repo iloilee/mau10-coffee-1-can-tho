@@ -51,6 +51,34 @@ export interface OperationPillar {
   description: string;
 }
 
+export interface SpaceZone {
+  id: string;
+  index: string;
+  label: string;
+  hours: string;
+  capacity: string;
+  atmosphere: string;
+  headline: string;
+  description: string;
+  highlights: string[];
+  recommendedDrink: string;
+  image: string;
+  imageAlt: string;
+  galleryIndex: number;
+  objectPosition?: string;
+}
+
+export interface GalleryPhoto {
+  id: string;
+  title: string;
+  zone: string;
+  timeNote: string;
+  caption: string;
+  src: string;
+  alt: string;
+  objectPosition?: string;
+}
+
 const assetUrl = (relativePath: string): string => {
   const base =
     typeof import.meta !== 'undefined' &&
@@ -403,5 +431,161 @@ export const OPERATION_PILLARS: OperationPillar[] = [
     metric: 'Mặt tiền góc Lý Thái Tổ – Hoàng Văn Thái',
     description:
       'Sở hữu diện tích sân và bãi đỗ xe lớn gần GO! Cần Thơ, 1% Coffee thường xuyên đồng hành cùng các sự kiện trưng bày ô tô – xe máy, hội chợ cuối tuần và offline CLB.',
+  },
+];
+
+export const GALLERY_PHOTOS: GalleryPhoto[] = [
+  {
+    id: 'pavilion-day',
+    title: 'Mặt tiền Kiến trúc Khung Thép & Gạch Bông Gió',
+    zone: 'Sân vườn mở & Mặt tiền',
+    timeNote: 'Ban ngày · 08:00',
+    caption:
+      'Kiến trúc mở đón nắng sớm và gió trời tự nhiên tại góc ngã tư Lý Thái Tổ – Hoàng Văn Thái, KDC Hưng Phú.',
+    src: CAFE_INFO.images.heroPavilion,
+    alt: 'Không gian kiến trúc khung thép đen, gạch bông gió trắng và sân vườn xanh mát của 1% Coffee 24h tại Hưng Phú, Cần Thơ',
+    objectPosition: 'object-[76%_50%]',
+  },
+  {
+    id: 'pavilion-night',
+    title: 'Không gian 24/24 dưới Ánh Đèn Vàng Ấm',
+    zone: 'Sân sự kiện & Đêm 24h',
+    timeNote: 'Xuyên đêm · 01:00',
+    caption:
+      'Điểm sáng 24/24 quen thuộc tại Hưng Phú cho những giờ chạy deadline, gặp gỡ khuya và các buổi giao lưu cộng đồng.',
+    src: CAFE_INFO.images.nightPavilion,
+    alt: 'Không gian 1% Coffee 24h ấm áp dưới ánh đèn vàng vào ban đêm',
+    objectPosition: 'object-center',
+  },
+  {
+    id: 'garden-family',
+    title: 'Khu Sân Vườn Xanh & Gia Đình Cuối Tuần',
+    zone: 'Khu gia đình',
+    timeNote: 'Chiều mát · 17:00',
+    caption:
+      'Khuôn viên thoáng rộng nhiều bóng cây xanh, gần gũi thiên nhiên và thân thiện cho gia đình cùng trẻ nhỏ.',
+    src: CAFE_INFO.images.gardenFamily,
+    alt: 'Khu vực sân vườn rợp bóng cây dành cho gia đình và nhóm bạn tại 1% Coffee Cần Thơ',
+    objectPosition: 'object-center',
+  },
+  {
+    id: 'craft-coffee',
+    title: 'Quầy Pha Chế Cà Phê Phin & Espresso 24h',
+    zone: 'Cà phê Việt & Máy',
+    timeNote: 'Rang xay mỗi ngày',
+    caption:
+      'Cà phê sữa đá truyền thống, cà phê muối kem béo và espresso chuẩn vị phục vụ liên tục cả ngày lẫn đêm.',
+    src: CAFE_INFO.images.coffeeStudio,
+    alt: 'Cà phê sữa đá, cà phê muối và espresso tại 1% Coffee Cần Thơ',
+    objectPosition: 'object-center',
+  },
+  {
+    id: 'craft-tea',
+    title: 'Trà Trái Cây Nhiệt Đới & Nước Ép Tươi',
+    zone: 'Trà & Nước ép',
+    timeNote: 'Ép tươi tại quầy',
+    caption:
+      'Sự kết hợp thanh mát từ đào, vải, cam tươi và trà ủ lạnh giúp giải nhiệt tức thì giữa trưa Cần Thơ.',
+    src: CAFE_INFO.images.teaJuiceStudio,
+    alt: 'Trà đào vải nhiệt đới và nước ép cam tươi nguyên chất tại 1% Coffee',
+    objectPosition: 'object-center',
+  },
+  {
+    id: 'craft-pastry',
+    title: 'Bánh Nướng Nóng & Món Ăn Nhẹ Đêm',
+    zone: 'Bánh & Ăn nhẹ',
+    timeNote: 'Nướng giòn khi phục vụ',
+    caption:
+      'Croissant bơ Pháp, tiramisu espresso và các món ăn nhẹ đồng hành từ bữa sáng đến ca làm việc khuya.',
+    src: CAFE_INFO.images.pastryStudio,
+    alt: 'Bánh croissant bơ nướng nóng và tiramisu cà phê tại 1% Coffee',
+    objectPosition: 'object-center',
+  },
+];
+
+export const SPACE_ZONES: SpaceZone[] = [
+  {
+    id: 'garden',
+    index: '01',
+    label: 'Sân vườn mở',
+    hours: '06:00 – 11:00',
+    capacity: '50+ chỗ ngồi thoáng gió',
+    atmosphere: 'Nắng sớm & mảng xanh nhiệt đới',
+    headline: 'Nắng sớm xuyên qua gạch bông gió & ly cà phê đầu ngày',
+    description:
+      'Khu sân vườn mở đón gió trời tại góc Lý Thái Tổ – Hoàng Văn Thái. Phù hợp để bắt đầu ngày mới nhẹ nhàng cùng cà phê phin, nước ép tươi và bánh nướng nóng.',
+    highlights: [
+      'Không gian xanh rộng thoáng ngay mặt tiền KDC Đô Thị Mới Hưng Phú',
+      'Bãi đậu ô tô và xe máy miễn phí ngay trước khu sân vườn',
+      'Ánh sáng tự nhiên dịu mát, lý tưởng cho buổi hẹn sáng và đọc sách',
+    ],
+    recommendedDrink: 'Cà phê Sữa Đá 1% & Croissant Bơ',
+    image: CAFE_INFO.images.gardenFamily,
+    imageAlt: 'Không gian sân vườn mở rợp bóng cây buổi sáng tại 1% Coffee Cần Thơ',
+    galleryIndex: 2,
+    objectPosition: 'object-center',
+  },
+  {
+    id: 'work',
+    index: '02',
+    label: 'Góc làm việc 24h',
+    hours: '11:00 – 17:00',
+    capacity: 'Bàn dài & ổ cắm dọc khu ngồi',
+    atmosphere: 'Mái thép gỗ mát mẻ · Wifi ổn định',
+    headline: 'Khoảng nghỉ trưa yên tĩnh & góc làm việc năng suất xuyên ngày',
+    description:
+      'Khu mái che khung thép kết hợp tường gạch bông gió giữ nhiệt độ luôn dễ chịu vào buổi trưa Cần Thơ. Bàn gỗ rộng, ổ cắm bố trí thuận tiện cho freelancer, sinh viên và nhóm họp.',
+    highlights: [
+      'Bàn gỗ rộng phục vụ họp nhóm 4 – 10 người hoặc làm việc độc lập',
+      'Wifi tốc độ cao, ổ cắm đầy đủ và ánh sáng tập trung dễ chịu',
+      'Phục vụ trọn bộ cà phê máy, trà trái cây giải nhiệt và bánh ăn nhẹ',
+    ],
+    recommendedDrink: 'Trà Đào Vải Nhiệt Đới · Espresso Tonic',
+    image: CAFE_INFO.images.heroPavilion,
+    imageAlt: 'Khu mái thép gỗ thoáng gió dành cho làm việc và họp nhóm tại 1% Coffee Hưng Phú',
+    galleryIndex: 0,
+    objectPosition: 'object-[76%_50%]',
+  },
+  {
+    id: 'family',
+    index: '03',
+    label: 'Khu gia đình',
+    hours: '17:00 – 22:00',
+    capacity: 'Khuôn viên rộng thân thiện trẻ nhỏ',
+    atmosphere: 'Thư giãn cuối tuần & Giggle Farm',
+    headline: 'Điểm hẹn gia đình gần gũi thiên nhiên giữa lòng Hưng Phú',
+    description:
+      'Buổi chiều mát là lúc các gia đình đưa trẻ nhỏ ghé vui chơi, dạo quanh khuôn viên xanh kết hợp trải nghiệm Giggle Farm trong khi phụ huynh nhâm nhi cà phê và trò chuyện thoải mái.',
+    highlights: [
+      'Lối đi rộng rãi, không gian thoáng an toàn cho gia đình có trẻ nhỏ',
+      'Thực đơn đa dạng từ sữa tươi, matcha, đá xay đến bánh ngọt nhẹ',
+      'Vị trí cách GO! Cần Thơ và Lotte Cinema chỉ 2 phút di chuyển',
+    ],
+    recommendedDrink: 'Cà phê Muối 1% · Matcha Sữa Yến Mạch',
+    image: CAFE_INFO.images.gardenFamily,
+    imageAlt: 'Khu vực sân vườn gia đình xanh mát cuối tuần tại 1% Coffee Cần Thơ',
+    galleryIndex: 2,
+    objectPosition: 'object-center',
+  },
+  {
+    id: 'night-event',
+    index: '04',
+    label: 'Sân sự kiện & Đêm 24h',
+    hours: '22:00 – 06:00',
+    capacity: 'Sân lớn 150+ khách · Mở 24/24',
+    atmosphere: 'Ánh đèn vàng hổ phách xuyên đêm',
+    headline: 'Ánh đèn vàng 24/24 cho đêm chạy deadline & sự kiện cộng đồng',
+    description:
+      'Từ những buổi trưng bày, lái thử ô tô – xe máy, offline CLB đến những đêm 2 giờ sáng chạy dự án: quầy pha chế 1% Coffee luôn sáng đèn và sẵn sàng phục vụ xuyên suốt 24 giờ.',
+    highlights: [
+      'Mặt tiền góc ngã tư rộng rãi, thuận tiện tổ chức sự kiện và lái thử xe',
+      'Phục vụ đầy đủ đồ uống pha máy, trà và đồ ăn nhẹ suốt khung giờ đêm',
+      'An ninh đảm bảo, ánh đèn vàng dịu mắt và chỗ đậu xe thuận tiện 24/24',
+    ],
+    recommendedDrink: 'Cà phê Đen Truyền Thống · Tiramisu Espresso',
+    image: CAFE_INFO.images.nightPavilion,
+    imageAlt: 'Không gian 1% Coffee 24h sáng đèn vàng ấm áp vào ban đêm',
+    galleryIndex: 1,
+    objectPosition: 'object-center',
   },
 ];

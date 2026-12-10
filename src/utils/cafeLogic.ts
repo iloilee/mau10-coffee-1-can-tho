@@ -213,3 +213,13 @@ export function generateReferenceCode(prefix: '1P' | 'EV', seedMs: number = Date
   const suffix = String(seedMs % 10000).padStart(4, '0');
   return `${prefix}-${suffix}`;
 }
+
+export function clampComparisonPercent(value: number): number {
+  if (!Number.isFinite(value)) return 50;
+  return Math.min(95, Math.max(5, Math.round(value)));
+}
+
+export function stepGalleryIndex(current: number, delta: number, total: number): number {
+  if (total <= 0) return 0;
+  return ((current + delta) % total + total) % total;
+}

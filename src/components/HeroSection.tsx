@@ -1,13 +1,43 @@
 import { useRef } from 'react';
 import { ArrowDownRight, MapPin, Phone } from 'lucide-react';
-import { motion, useScroll, useTransform } from 'motion/react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { CAFE_INFO, KEY_FACTS } from '../data/cafeData';
+import { AnimatedCounter } from './AnimatedCounter';
+import { MagneticButton } from './MagneticButton';
 import { ResilientImage } from './ResilientImage';
 
 const HERO_EASE = [0.16, 1, 0.3, 1] as const;
 
+function renderAnimatedFactValue(index: number, fallback: string) {
+  if (index === 0) {
+    return (
+      <>
+        <AnimatedCounter to={24} from={1} duration={0.85} />
+        /24 Giờ
+      </>
+    );
+  }
+  if (index === 1) {
+    return (
+      <>
+        <AnimatedCounter to={18} from={0} duration={0.75} />k –{' '}
+        <AnimatedCounter to={55} from={20} duration={0.95} />k
+      </>
+    );
+  }
+  if (index === 2) {
+    return (
+      <>
+        <AnimatedCounter to={4} from={1} duration={0.65} /> Khu vực
+      </>
+    );
+  }
+  return fallback;
+}
+
 export function HeroSection() {
   const heroRef = useRef<HTMLElement | null>(null);
+  const prefersReduced = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ['start start', 'end start'],
@@ -73,23 +103,27 @@ export function HeroSection() {
               className="mt-9 pt-7 border-t border-[#DDD5C7]"
             >
               <div className="flex flex-wrap items-center gap-3.5">
-                <a
-                  href="#thuc-don"
-                  className="inline-flex items-center gap-2.5 px-6 py-3.5 text-sm font-semibold text-[#FCFBF8] bg-[#1F3D2F] hover:bg-[#162D22] active:scale-[0.98] rounded-lg transition-all duration-150 shadow-[0_10px_24px_-10px_rgba(31,61,47,0.65)] hover:-translate-y-0.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F3D2F]"
-                >
-                  <span>Khám phá thực đơn</span>
-                  <ArrowDownRight className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" />
-                </a>
+                <MagneticButton strength={5}>
+                  <a
+                    href="#thuc-don"
+                    className="inline-flex items-center gap-2.5 px-6 py-3.5 text-sm font-semibold text-[#FCFBF8] bg-[#1F3D2F] hover:bg-[#162D22] active:scale-[0.98] rounded-lg transition-all duration-150 shadow-[0_10px_24px_-10px_rgba(31,61,47,0.65)] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F3D2F]"
+                  >
+                    <span>Khám phá thực đơn</span>
+                    <ArrowDownRight className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" />
+                  </a>
+                </MagneticButton>
 
-                <a
-                  href={CAFE_INFO.mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold text-[#181613] bg-[#FCFBF8] border border-[#DDD5C7] hover:border-[#181613] active:scale-[0.98] rounded-lg transition-all duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F3D2F]"
-                >
-                  <MapPin className="w-4 h-4 text-[#1F3D2F]" strokeWidth={1.8} aria-hidden="true" />
-                  <span>Chỉ đường Google Maps</span>
-                </a>
+                <MagneticButton strength={3.5}>
+                  <a
+                    href={CAFE_INFO.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold text-[#181613] bg-[#FCFBF8] border border-[#DDD5C7] hover:border-[#181613] active:scale-[0.98] rounded-lg transition-all duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F3D2F]"
+                  >
+                    <MapPin className="w-4 h-4 text-[#1F3D2F]" strokeWidth={1.8} aria-hidden="true" />
+                    <span>Chỉ đường Google Maps</span>
+                  </a>
+                </MagneticButton>
               </div>
 
               <div className="mt-6 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-xs text-[#5C574F]">
@@ -110,15 +144,23 @@ export function HeroSection() {
             </motion.div>
           </div>
 
-          {/* Right Architectural Showcase Photo with Scroll Parallax */}
+          {/* Right Architectural Showcase Photo with Curtain Reveal & Scroll Parallax */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.98, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.62, delay: 0.12, ease: HERO_EASE }}
+            initial={
+              prefersReduced
+                ? { opacity: 1 }
+                : { clipPath: 'inset(8% 0% 0% 0%)', opacity: 0.2, scale: 1.03 }
+            }
+            animate={
+              prefersReduced
+                ? { opacity: 1 }
+                : { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, scale: 1 }
+            }
+            transition={{ duration: 0.78, delay: 0.08, ease: HERO_EASE }}
             className="lg:col-span-7 relative min-h-[320px] sm:min-h-[440px] lg:min-h-[550px] rounded-2xl overflow-hidden bg-[#EAE4D9] shadow-[0_28px_64px_-28px_rgba(24,22,19,0.3)] ring-1 ring-[#181613]/8"
           >
             <motion.div
-              style={{ y: imageY, scale: imageScale }}
+              style={prefersReduced ? undefined : { y: imageY, scale: imageScale }}
               className="w-full h-full will-change-transform"
             >
               <ResilientImage
@@ -143,21 +185,21 @@ export function HeroSection() {
           </motion.div>
         </div>
 
-        {/* Full-Width 4-Column Editorial Key Facts Ledger */}
+        {/* Full-Width 4-Column Editorial Key Facts Ledger with Animated Counters */}
         <div className="mt-12 lg:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-y border-[#DDD5C7] divide-y sm:divide-y-0 sm:divide-x divide-[#DDD5C7]">
           {KEY_FACTS.map((fact, idx) => (
             <motion.div
               key={fact.value}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.42, delay: 0.3 + idx * 0.06, ease: HERO_EASE }}
+              transition={{ duration: 0.42, delay: 0.28 + idx * 0.06, ease: HERO_EASE }}
               className="py-6 sm:px-6 first:sm:pl-0 last:sm:pr-0"
             >
               <p className="font-mono text-[11px] text-[#B56B2D] tabular-nums">
                 0{idx + 1}
               </p>
               <p className="mt-1.5 font-display text-[1.65rem] font-semibold tracking-tight text-[#181613] tabular-nums leading-tight">
-                {fact.value}
+                {renderAnimatedFactValue(idx, fact.value)}
               </p>
               <p className="mt-1.5 text-sm text-[#5C574F] leading-relaxed">{fact.label}</p>
             </motion.div>

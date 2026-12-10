@@ -4,10 +4,12 @@ import { MENU_ITEMS } from '../data/cafeData';
 import {
   calculateItemUnitPrice,
   calculateOrderTotals,
+  clampComparisonPercent,
   filterAndSortMenu,
   formatVND,
   generateReferenceCode,
   normalizeVietnamese,
+  stepGalleryIndex,
   validateBookingForm,
   validateOrderForm,
   validateVietnamesePhone,
@@ -108,4 +110,16 @@ test('formatVND and generateReferenceCode format cleanly', () => {
   assert.equal(formatVND(35000), '35.000đ');
   assert.equal(formatVND(1250000), '1.250.000đ');
   assert.equal(generateReferenceCode('1P', 1730001234), '1P-1234');
+});
+
+test('clampComparisonPercent and stepGalleryIndex enforce bounds and circular wrap', () => {
+  assert.equal(clampComparisonPercent(-10), 5);
+  assert.equal(clampComparisonPercent(120), 95);
+  assert.equal(clampComparisonPercent(48.6), 49);
+  assert.equal(clampComparisonPercent(Number.NaN), 50);
+
+  assert.equal(stepGalleryIndex(0, -1, 6), 5);
+  assert.equal(stepGalleryIndex(5, 1, 6), 0);
+  assert.equal(stepGalleryIndex(2, 1, 6), 3);
+  assert.equal(stepGalleryIndex(0, 1, 0), 0);
 });

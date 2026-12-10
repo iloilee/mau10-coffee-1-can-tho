@@ -10,8 +10,10 @@ import {
   type SortOption,
 } from '../data/cafeData';
 import { filterAndSortMenu, formatVND } from '../utils/cafeLogic';
+import { CurtainReveal } from './CurtainReveal';
 import { ResilientImage } from './ResilientImage';
 import { ScrollReveal } from './ScrollReveal';
+import { TiltCard } from './TiltCard';
 
 interface MenuSectionProps {
   onSelectDrink: (item: MenuItem) => void;
@@ -58,47 +60,51 @@ export function MenuSection({ onSelectDrink, onQuickAdd }: MenuSectionProps) {
         <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8">
           {FEATURED_COLLECTIONS.map((collection, index) => (
             <ScrollReveal key={collection.id} delay={index * 0.08} className="flex">
-              <article className="group w-full bg-[#FCFBF8] border border-[#DDD5C7] rounded-2xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_22px_48px_-24px_rgba(24,22,19,0.22)]">
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EAE4D9]">
-                  <ResilientImage
-                    src={collection.image}
-                    alt={collection.imageAlt}
-                    fallbackTitle={collection.title}
-                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#131412]/50 to-transparent pointer-events-none" />
-                  <span className="absolute bottom-3.5 left-5 font-mono text-xs text-[#FCFBF8]/90 tabular-nums">
-                    0{index + 1} · {collection.priceRange}
-                  </span>
-                </div>
-
-                <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
-                  <div>
-                    <p className="text-xs font-medium text-[#B56B2D]">{collection.kicker}</p>
-                    <h3 className="mt-2 font-display text-xl font-semibold text-[#181613] leading-snug">
-                      {collection.title}
-                    </h3>
-                    <p className="mt-2.5 text-sm text-[#5C574F] leading-relaxed">
-                      {collection.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 pt-4 border-t border-[#EAE4D9]">
-                    <button
-                      type="button"
-                      onClick={() => handleCollectionJump(collection.id)}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1F3D2F] hover:text-[#162D22] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F3D2F]"
-                    >
-                      <span>Xem nhóm món này</span>
-                      <ArrowUpRight
-                        className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        strokeWidth={1.8}
-                        aria-hidden="true"
+              <TiltCard maxTilt={3.2} className="flex">
+                <article className="group w-full bg-[#FCFBF8] border border-[#DDD5C7] rounded-2xl overflow-hidden flex flex-col transition-shadow duration-200 hover:shadow-[0_24px_52px_-24px_rgba(24,22,19,0.25)]">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EAE4D9]">
+                    <CurtainReveal delay={index * 0.08} className="w-full h-full">
+                      <ResilientImage
+                        src={collection.image}
+                        alt={collection.imageAlt}
+                        fallbackTitle={collection.title}
+                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                       />
-                    </button>
+                    </CurtainReveal>
+                    <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#131412]/50 to-transparent pointer-events-none" />
+                    <span className="absolute bottom-3.5 left-5 font-mono text-xs text-[#FCFBF8]/90 tabular-nums">
+                      0{index + 1} · {collection.priceRange}
+                    </span>
                   </div>
-                </div>
-              </article>
+
+                  <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                    <div>
+                      <p className="text-xs font-medium text-[#B56B2D]">{collection.kicker}</p>
+                      <h3 className="mt-2 font-display text-xl font-semibold text-[#181613] leading-snug">
+                        {collection.title}
+                      </h3>
+                      <p className="mt-2.5 text-sm text-[#5C574F] leading-relaxed">
+                        {collection.description}
+                      </p>
+                    </div>
+
+                    <div className="mt-6 pt-4 border-t border-[#EAE4D9]">
+                      <button
+                        type="button"
+                        onClick={() => handleCollectionJump(collection.id)}
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1F3D2F] hover:text-[#162D22] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F3D2F]"
+                      >
+                        <span>Xem nhóm món này</span>
+                        <ArrowUpRight
+                          className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          strokeWidth={1.8}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              </TiltCard>
             </ScrollReveal>
           ))}
         </div>

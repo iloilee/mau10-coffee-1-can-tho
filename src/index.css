@@ -23,8 +23,15 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: var(--color-canvas);
+    background-color: var(--color-pavilion);
     color: var(--color-ink);
+    overscroll-behavior-y: none;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-pavilion);
   }
 
   h1, h2, h3, .font-display {

@@ -3,9 +3,9 @@ import { CAFE_INFO } from '../data/cafeData';
 
 export function Footer() {
   return (
-    <footer className="bg-[#131412] text-[#F5F2EB] border-t border-[#2B2D28] pt-16 pb-12">
+    <footer className="mt-auto shrink-0 bg-[#131412] text-[#F5F2EB] border-t border-[#2B2D28] pt-12 pb-8">
       <div className="max-w-[1280px] mx-auto px-5 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#2B2D28]">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[#2B2D28]">
           <div className="md:col-span-5">
             <p className="font-display text-3xl sm:text-[2.1rem] font-semibold tracking-tight text-[#FCFBF8]">
               {CAFE_INFO.signageName}

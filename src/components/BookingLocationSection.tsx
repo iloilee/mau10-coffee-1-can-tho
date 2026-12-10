@@ -127,11 +127,11 @@ export function BookingLocationSection({
   };
 
   return (
-    <section id="dat-ban" className="py-20 lg:py-28 scroll-mt-16">
+    <section id="dat-ban" className="pt-16 pb-12 lg:pt-20 lg:pb-16 scroll-mt-16">
       <div className="max-w-[1280px] mx-auto px-5 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           {/* Left Column: Table & Event Booking Form */}
-          <ScrollReveal className="lg:col-span-6">
+          <ScrollReveal className="lg:col-span-6 flex flex-col">
             <p className="text-xs font-medium text-[#1F3D2F]">
               Đặt bàn nhóm · Gia đình · Sự kiện &amp; Lái thử xe Cần Thơ
             </p>
@@ -151,7 +151,7 @@ export function BookingLocationSection({
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="mt-8 bg-[#FCFBF8] border border-[#DDD5C7] rounded-2xl p-6 sm:p-8 shadow-[0_18px_46px_-28px_rgba(24,22,19,0.14)] space-y-5"
+              className="mt-8 flex-1 flex flex-col justify-between bg-[#FCFBF8] border border-[#DDD5C7] rounded-2xl p-6 sm:p-8 shadow-[0_18px_46px_-28px_rgba(24,22,19,0.14)] space-y-5"
             >
               {/* Booking Type Segmented Selector */}
               <div>
@@ -406,8 +406,8 @@ export function BookingLocationSection({
           </ScrollReveal>
 
           {/* Right Column: Verified Location, Contact & Refined Hưng Phú Architectural Map */}
-          <ScrollReveal delay={0.1} className="lg:col-span-6">
-            <div id="lien-he" className="scroll-mt-24">
+          <ScrollReveal delay={0.1} className="lg:col-span-6 flex flex-col">
+            <div id="lien-he" className="scroll-mt-24 flex-1 flex flex-col">
             <p className="text-xs font-medium text-[#1F3D2F]">
               Vị trí thực tế &amp; Thông tin liên hệ
             </p>
@@ -421,7 +421,7 @@ export function BookingLocationSection({
             </p>
 
             {/* Architectural Vector Neighbourhood Map of KDC Hưng Phú, Cần Thơ */}
-            <div className="mt-8 bg-[#FCFBF8] border border-[#DDD5C7] rounded-2xl overflow-hidden shadow-[0_18px_46px_-28px_rgba(24,22,19,0.14)]">
+            <div className="mt-8 flex-1 flex flex-col justify-between bg-[#FCFBF8] border border-[#DDD5C7] rounded-2xl overflow-hidden shadow-[0_18px_46px_-28px_rgba(24,22,19,0.14)]">
               <div className="relative bg-[#EAE4D9] p-5 sm:p-6">
                 <svg
                   viewBox="0 0 640 340"
