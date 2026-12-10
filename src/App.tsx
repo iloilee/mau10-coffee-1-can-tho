@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { MotionConfig } from 'motion/react';
+import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
+import { EditorialMarquee } from './components/EditorialMarquee';
 import { MenuSection } from './components/MenuSection';
 import { NightPavilionSection } from './components/NightPavilionSection';
 import { BookingLocationSection } from './components/BookingLocationSection';
@@ -176,6 +177,7 @@ export default function App() {
 
         <main className="flex-1">
           <HeroSection />
+          <EditorialMarquee />
           <MenuSection onSelectDrink={setSelectedDrink} onQuickAdd={handleQuickAdd} />
           <NightPavilionSection />
           <BookingLocationSection
@@ -203,26 +205,33 @@ export default function App() {
           onPlaceOrder={handlePlaceOrder}
         />
 
-        {/* Non-intrusive Bottom Toast Feedback */}
-        {toastMessage && (
-          <div
-            role="status"
-            aria-live="polite"
-            className="fixed bottom-5 right-5 z-40 max-w-sm bg-[#131412] text-[#FCFBF8] px-4 py-3 rounded-xl shadow-xl border border-[#2B2D28] flex items-center gap-3 text-sm"
-          >
-            <span>{toastMessage}</span>
-            <button
-              type="button"
-              onClick={() => {
-                setToastMessage(null);
-                setDrawerOpen(true);
-              }}
-              className="text-xs font-semibold text-[#DBA76B] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+        {/* Non-intrusive Animated Bottom Toast Feedback */}
+        <AnimatePresence>
+          {toastMessage && (
+            <motion.div
+              key="cart-toast"
+              initial={{ opacity: 0, y: 16, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 10, scale: 0.98 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              role="status"
+              aria-live="polite"
+              className="fixed bottom-5 right-5 z-40 max-w-sm bg-[#131412] text-[#FCFBF8] px-4 py-3 rounded-xl shadow-xl border border-[#2B2D28] flex items-center gap-3 text-sm"
             >
-              Xem đơn
-            </button>
-          </div>
-        )}
+              <span>{toastMessage}</span>
+              <button
+                type="button"
+                onClick={() => {
+                  setToastMessage(null);
+                  setDrawerOpen(true);
+                }}
+                className="text-xs font-semibold text-[#DBA76B] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                Xem đơn
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </MotionConfig>
   );

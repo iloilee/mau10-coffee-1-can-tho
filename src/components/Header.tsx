@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Menu, ShoppingBag, X } from 'lucide-react';
+import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
 import { CAFE_INFO } from '../data/cafeData';
 
 interface HeaderProps {
@@ -16,6 +17,22 @@ const NAV_LINKS = [
 
 export function Header({ cartCount, onOpenCart }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [cartBumpKey, setCartBumpKey] = useState(0);
+  const prevCountRef = useRef(cartCount);
+
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 240,
+    damping: 32,
+    restDelta: 0.001,
+  });
+
+  useEffect(() => {
+    if (cartCount > prevCountRef.current) {
+      setCartBumpKey((k) => k + 1);
+    }
+    prevCountRef.current = cartCount;
+  }, [cartCount]);
 
   return (
     <header className="sticky top-0 z-40 bg-[#F5F2EB]/92 backdrop-blur-md border-b border-[#DDD5C7]/90">
@@ -46,15 +63,20 @@ export function Header({ cartCount, onOpenCart }: HeaderProps) {
 
         {/* Zone 3: Single Primary Action */}
         <div className="flex items-center gap-2 shrink-0">
-          <button
+          <motion.button
+            key={cartBumpKey}
             type="button"
             onClick={onOpenCart}
+            initial={cartBumpKey > 0 ? { scale: 1.07 } : false}
+            animate={{ scale: 1 }}
+            transition={{ type: 'spring', stiffness: 460, damping: 22 }}
+            whileTap={{ scale: 0.96 }}
             aria-label={cartCount > 0 ? `Mở giỏ hàng (${cartCount} món)` : 'Mở giỏ hàng đặt món'}
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-[#FCFBF8] bg-[#1F3D2F] hover:bg-[#162D22] rounded-lg transition-all duration-150 shadow-[0_6px_18px_-6px_rgba(31,61,47,0.55)] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F3D2F]"
+            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-[#FCFBF8] bg-[#1F3D2F] hover:bg-[#162D22] rounded-lg transition-colors duration-150 shadow-[0_6px_18px_-6px_rgba(31,61,47,0.55)] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F3D2F]"
           >
             <ShoppingBag className="w-4 h-4 shrink-0" strokeWidth={1.8} aria-hidden="true" />
             <span className="tabular-nums">{cartCount > 0 ? `Giỏ hàng (${cartCount})` : 'Đặt món'}</span>
-          </button>
+          </motion.button>
 
           <button
             type="button"
@@ -73,27 +95,40 @@ export function Header({ cartCount, onOpenCart }: HeaderProps) {
         </div>
       </div>
 
+      {/* Slim Warm-Brass Scroll Progress Line (Compositor scaleX only) */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: smoothProgress }}
+        className="h-[2px] w-full origin-left bg-gradient-to-r from-[#1F3D2F] via-[#B56B2D] to-[#DBA76B] pointer-events-none"
+      />
+
       {/* Mobile Navigation Drawer */}
-      {mobileMenuOpen && (
-        <nav
-          id="mobile-nav-panel"
-          aria-label="Điều hướng di động"
-          className="md:hidden border-t border-[#DDD5C7] bg-[#FCFBF8] px-5 py-4"
-        >
-          <div className="flex flex-col divide-y divide-[#EAE4D9]">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-3.5 text-base font-medium text-[#181613] hover:text-[#1F3D2F] transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-        </nav>
-      )}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.nav
+            id="mobile-nav-panel"
+            aria-label="Điều hướng di động"
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            className="md:hidden border-t border-[#DDD5C7] bg-[#FCFBF8] px-5 py-4"
+          >
+            <div className="flex flex-col divide-y divide-[#EAE4D9]">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="py-3.5 text-base font-medium text-[#181613] hover:text-[#1F3D2F] transition-colors"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

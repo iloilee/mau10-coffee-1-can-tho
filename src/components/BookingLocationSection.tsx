@@ -6,6 +6,7 @@ import {
   validateBookingForm,
   type BookingRecord,
 } from '../utils/cafeLogic';
+import { ScrollReveal } from './ScrollReveal';
 
 interface BookingLocationSectionProps {
   bookings: BookingRecord[];
@@ -130,7 +131,7 @@ export function BookingLocationSection({
       <div className="max-w-[1280px] mx-auto px-5 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Column: Table & Event Booking Form */}
-          <div className="lg:col-span-6">
+          <ScrollReveal className="lg:col-span-6">
             <p className="text-xs font-medium text-[#1F3D2F]">
               Đặt bàn nhóm · Gia đình · Sự kiện &amp; Lái thử xe Cần Thơ
             </p>
@@ -402,10 +403,11 @@ export function BookingLocationSection({
                 ))}
               </div>
             )}
-          </div>
+          </ScrollReveal>
 
           {/* Right Column: Verified Location, Contact & Refined Hưng Phú Architectural Map */}
-          <div id="lien-he" className="lg:col-span-6 scroll-mt-24">
+          <ScrollReveal delay={0.1} className="lg:col-span-6">
+            <div id="lien-he" className="scroll-mt-24">
             <p className="text-xs font-medium text-[#1F3D2F]">
               Vị trí thực tế &amp; Thông tin liên hệ
             </p>
@@ -685,7 +687,8 @@ export function BookingLocationSection({
                 </div>
               </div>
             </div>
-          </div>
+            </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

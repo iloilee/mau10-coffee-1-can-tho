@@ -3,6 +3,7 @@ import { ArrowRight, Check } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { CAFE_INFO, OPERATION_PILLARS, RHYTHM_SLOTS } from '../data/cafeData';
 import { ResilientImage } from './ResilientImage';
+import { ScrollReveal } from './ScrollReveal';
 
 export function NightPavilionSection() {
   const [activeSlotId, setActiveSlotId] = useState<string>(RHYTHM_SLOTS[3].id);
@@ -23,7 +24,7 @@ export function NightPavilionSection() {
 
       <div className="relative max-w-[1280px] mx-auto px-5 sm:px-6 lg:px-10">
         {/* Section Intro */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl">
             <p className="font-mono text-xs tracking-[0.06em] text-[#DBA76B]">
               1% Coffee 24h · Không gian &amp; Hoạt động kinh doanh
@@ -39,7 +40,7 @@ export function NightPavilionSection() {
             1% Coffee đáp ứng trọn vẹn từ ly cà phê nhanh buổi sáng đến những sự kiện lớn của cộng
             đồng Cần Thơ.
           </p>
-        </div>
+        </ScrollReveal>
 
         {/* 24-Hour Operational Rhythm Interactive Switcher */}
         <div className="mt-12">
@@ -161,8 +162,8 @@ export function NightPavilionSection() {
 
         {/* 3 Core Business Operations Pillars */}
         <div className="mt-16 pt-14 border-t border-[#2B2D28] grid grid-cols-1 md:grid-cols-3 gap-10">
-          {OPERATION_PILLARS.map((pillar) => (
-            <div key={pillar.index} className="flex flex-col">
+          {OPERATION_PILLARS.map((pillar, idx) => (
+            <ScrollReveal key={pillar.index} delay={idx * 0.08} className="flex flex-col">
               <p className="font-display text-3xl font-normal italic text-[#DBA76B] leading-none">
                 {pillar.index}
               </p>
@@ -173,7 +174,7 @@ export function NightPavilionSection() {
               <p className="mt-3.5 text-sm text-[#C8C3B9] leading-relaxed tracking-[0.01em]">
                 {pillar.description}
               </p>
-            </div>
+            </ScrollReveal>
           ))}
         </div>
       </div>
