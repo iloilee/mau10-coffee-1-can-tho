@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #F5F2EB;
+  --color-paper: #FCFBF8;
+  --color-stone: #EAE4D9;
+  --color-hairline: #DDD5C7;
+  --color-ink: #181613;
+  --color-ink-muted: #5C574F;
+  --color-pavilion: #131412;
+  --color-pavilion-card: #1C1E1B;
+  --color-pavilion-line: #2B2D28;
+  --color-botanical: #1F3D2F;
+  --color-botanical-hover: #162D22;
+  --color-roast: #B56B2D;
+  --color-amber-soft: #DBA76B;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Subtle architectural breeze-block (gạch bông gió) hairline texture for hero/section accents */
+  .breeze-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(24, 22, 19, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(24, 22, 19, 0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "1% Coffee Cần Thơ",
+  "description": "1% Coffee 24h tại Số 8 Lý Thái Tổ, KDC Hưng Phú, Cần Thơ — Cà phê thượng hạng, trà trái cây, nước ép, không gian sân vườn mở 24/24 cho gia đình, làm việc và tổ chức sự kiện.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
