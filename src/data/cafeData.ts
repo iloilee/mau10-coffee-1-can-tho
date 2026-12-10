@@ -51,6 +51,17 @@ export interface OperationPillar {
   description: string;
 }
 
+const assetUrl = (relativePath: string): string => {
+  const base =
+    typeof import.meta !== 'undefined' &&
+    import.meta.env &&
+    typeof import.meta.env.BASE_URL === 'string'
+      ? import.meta.env.BASE_URL
+      : '/';
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  return `${normalizedBase}${relativePath.replace(/^\/+/, '')}`;
+};
+
 export const CAFE_INFO = {
   brandName: '1% Coffee',
   signageName: '1% COFFEE 24h',
@@ -73,12 +84,12 @@ export const CAFE_INFO = {
   googleMapsSummary:
     'Chi nhánh quán cà phê tại địa phương, phục vụ các món ăn nhẹ, nước ép, cà phê thượng hạng trên thế giới trong không gian thoải mái.',
   images: {
-    heroPavilion: '/src/assets/images/hero_pavilion_exterior_1796857581217.jpg',
-    coffeeStudio: '/src/assets/images/menu_vietnamese_coffee_1796857582485.jpg',
-    teaJuiceStudio: '/src/assets/images/menu_tropical_tea_juice_1796857582470.jpg',
-    pastryStudio: '/src/assets/images/menu_pastries_snacks_1796857583136.jpg',
-    gardenFamily: '/src/assets/images/space_garden_family_1796857584179.jpg',
-    nightPavilion: '/src/assets/images/space_night_24h_1796857584887.jpg',
+    heroPavilion: assetUrl('src/assets/images/hero_pavilion_exterior_1796857581217.jpg'),
+    coffeeStudio: assetUrl('src/assets/images/menu_vietnamese_coffee_1796857582485.jpg'),
+    teaJuiceStudio: assetUrl('src/assets/images/menu_tropical_tea_juice_1796857582470.jpg'),
+    pastryStudio: assetUrl('src/assets/images/menu_pastries_snacks_1796857583136.jpg'),
+    gardenFamily: assetUrl('src/assets/images/space_garden_family_1796857584179.jpg'),
+    nightPavilion: assetUrl('src/assets/images/space_night_24h_1796857584887.jpg'),
   },
 } as const;
 
